@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BenchmarkModerationStatus {
+  PUBLISHED
+  PENDING
+  REJECTED
+}
+
+model Model {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  provider    String
+  paramsB     Float       @map("params_b")
+  context     Int
+  tags        String[]
+  releaseDate DateTime    @map("release_date")
+  benchmarks  Benchmark[]
+
+  @@index([provider])
+}
+
+model Quantization {
+  id         String      @id @default(cuid())
+  name       String      @unique
+  bits       Int
+  benchmarks Benchmark[]
+}
+
+model HardwareProfile {
+  id         String      @id @default(cuid())
+  slug       String      @unique
+  type       String
+  cpu        String
+  gpu        String?
+  vramGb     Float?      @map("vram_gb")
+  ramGb      Float       @map("ram_gb")
+  os         String
+  benchmarks Benchmark[]
+
+  @@index([type])
+}
+
+model Runtime {
+  id         String      @id @default(cuid())
+  name       String
+  version    String?
+  benchmarks Benchmark[]
+
+  @@unique([name, version])
+}
+
+model Benchmark {
+  id               String                    @id @default(cuid())
+  modelId          String                    @map("model_id")
+  quantId          String                    @map("quant_id")
+  hardwareId       String                    @map("hardware_id")
+  runtimeId        String                    @map("runtime_id")
+  tokPerS          Float                     @map("tok_per_s")
+  promptTok        Int                       @map("prompt_tok")
+  genTok           Int                       @map("gen_tok")
+  context          Int
+  notes            String?
+  moderationStatus BenchmarkModerationStatus @default(PUBLISHED) @map("moderation_status")
+  isFlagged        Boolean                   @default(false) @map("is_flagged")
+  flagReason       String?                   @map("flag_reason")
+  submitterHash    String?                   @map("submitter_hash")
+  source           String                    @default("anonymous-mvp")
+  createdAt        DateTime                  @default(now()) @map("created_at")
+
+  model    Model           @relation(fields: [modelId], references: [id], onDelete: Restrict)
+  quant    Quantization    @relation(fields: [quantId], references: [id], onDelete: Restrict)
+  hardware HardwareProfile @relation(fields: [hardwareId], references: [id], onDelete: Restrict)
+  runtime  Runtime         @relation(fields: [runtimeId], references: [id], onDelete: Restrict)
+
+  @@index([modelId, quantId, hardwareId])
+  @@index([createdAt])
+  @@index([tokPerS])
+  @@index([moderationStatus, createdAt])
+  @@index([submitterHash, createdAt])
+}

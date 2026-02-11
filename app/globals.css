@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #d8e2f3;
+  --ink: #0b1b39;
+  --muted: #284a78;
+  --accent: #0b63f1;
+  --accent-2: #073895;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  background-color: var(--canvas);
+  background-image: radial-gradient(circle at 18% -6%, rgba(42, 127, 253, 0.24), transparent 36%),
+    radial-gradient(circle at 92% -10%, rgba(2, 54, 141, 0.19), transparent 42%),
+    linear-gradient(180deg, #edf3ff, #d9e3f2);
+  background-size: cover;
+  font-family: var(--font-sora), "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+.table-shell {
+  overflow-x: auto;
+  border: 1px solid rgb(96 165 250 / 0.45);
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.hero-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgb(125 211 252 / 0.7);
+  background:
+    radial-gradient(circle at 22% 24%, rgb(44 152 255 / 0.48), transparent 24%),
+    radial-gradient(circle at 80% 38%, rgb(255 255 255 / 0.26), transparent 28%),
+    linear-gradient(140deg, #02153a 5%, #0a4ba7 45%, #03225b 100%);
+  box-shadow: 0 24px 54px rgb(5 26 62 / 0.4);
+}
+
+.hero-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 96%, rgb(125 211 252 / 0.28) 100%),
+    linear-gradient(90deg, transparent 96%, rgb(125 211 252 / 0.22) 100%);
+  background-size: 34px 34px, 34px 34px;
+  opacity: 0.55;
+}
+
+.hero-shell::after {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto -10%;
+  height: 72%;
+  background: radial-gradient(circle, rgb(191 219 254 / 0.2), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-panel {
+  border-radius: 0.85rem;
+  border: 1px solid rgb(147 197 253 / 0.65);
+  background: white;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 10px 25px rgb(0 30 83 / 0.25);
+}
+
+.speed-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.7rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+}
+
+.speed-badge.fast {
+  background: linear-gradient(135deg, #f97316, #dc2626);
+}
+
+.speed-badge.good {
+  background: linear-gradient(135deg, #65a30d, #15803d);
+}
+
+.speed-badge.ok {
+  background: linear-gradient(135deg, #334155, #0f172a);
+}
+
+.reveal-1,
+.reveal-2,
+.reveal-3 {
+  animation: slide-fade 560ms ease-out both;
+}
+
+.reveal-2 {
+  animation-delay: 120ms;
+}
+
+.reveal-3 {
+  animation-delay: 220ms;
+}
+
+@keyframes slide-fade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
